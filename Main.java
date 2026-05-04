@@ -21,6 +21,26 @@ static void countStudents() {
 System.out.println("Total students: " + students.size());
 }
 
+static void searchStudent(String name) {
+
+    boolean found = false;
+
+    for (String s : students) {
+
+        // Case-insensitive search
+        if (s.equalsIgnoreCase(name)) {
+
+            System.out.println(name + " found.");
+            found = true;
+            break;
+        }
+    }
+
+    if (!found) {
+        System.out.println(name + " not found.");
+    }
+}
+
 
 public static void main(String[] args) {
 System.out.println("Student Record Manager");
@@ -29,6 +49,7 @@ addStudent("Bob");
 viewStudents();
 deleteStudent("Alice");
 countStudents();
+searchStudent("alice");
 
 }
 
