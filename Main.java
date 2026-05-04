@@ -41,6 +41,23 @@ static void searchStudent(String name) {
     }
 }
 
+static void updateStudent(String oldName, String newName) {
+
+    for (int i = 0; i < students.size(); i++) {
+
+        if (students.get(i).equalsIgnoreCase(oldName)) {
+
+            students.set(i, newName);
+
+            System.out.println(oldName + " updated to " + newName);
+
+            return;
+        }
+    }
+
+    System.out.println(oldName + " not found.");
+}
+
 
 public static void main(String[] args) {
 System.out.println("Student Record Manager");
@@ -50,6 +67,7 @@ viewStudents();
 deleteStudent("Alice");
 countStudents();
 searchStudent("alice");
+updateStudent("Bob", "Charlie");
 
 }
 
